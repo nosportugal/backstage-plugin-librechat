@@ -100,6 +100,12 @@ updates:
       timezone: Europe/Lisbon
     open-pull-requests-limit: 10
     versioning-strategy: increase
+    ignore:
+      # Backstage's HTTP router still uses Express 4.
+      - dependency-name: express
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/express"
+        update-types: ["version-update:semver-major"]
     labels:
       - dependencies
       - javascript
