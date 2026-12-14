@@ -106,6 +106,9 @@ updates:
         update-types: ["version-update:semver-major"]
       - dependency-name: "@types/express"
         update-types: ["version-update:semver-major"]
+      # Backstage's app still expects the React Router DOM 6 peer.
+      - dependency-name: react-router-dom
+        update-types: ["version-update:semver-major"]
     labels:
       - dependencies
       - javascript
