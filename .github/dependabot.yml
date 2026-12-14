@@ -101,6 +101,18 @@ updates:
     open-pull-requests-limit: 10
     versioning-strategy: increase
     ignore:
+      # Keep the React runtime and types within the frontend's supported peers.
+      - dependency-name: react
+        update-types: ["version-update:semver-major"]
+      - dependency-name: react-dom
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react"
+        update-types: ["version-update:semver-major"]
+      - dependency-name: "@types/react-dom"
+        update-types: ["version-update:semver-major"]
+      # The current tsconfig uses legacy Node module resolution.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
       # Backstage's HTTP router still uses Express 4.
       - dependency-name: express
         update-types: ["version-update:semver-major"]
