@@ -90,8 +90,9 @@ describe("createAuthRouter", () => {
       const html = renderCallbackPage("http://localhost:3000", {
         error: "</script><script>alert(1)</script>",
       });
-      expect(html.match(/<script>/g)).toHaveLength(1);
-      expect(html.match(/<\/script>/g)).toHaveLength(1);
+      const lower = html.toLowerCase();
+      expect(lower.split("<script").length - 1).toBe(1);
+      expect(lower.split("</script").length - 1).toBe(1);
     });
   });
 });
