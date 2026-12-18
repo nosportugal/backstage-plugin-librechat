@@ -1,6 +1,6 @@
 import express from "express";
 import {createServer, Server} from "node:http";
-import {createAuthRouter} from "./authRouter";
+import {createAuthRouter, renderCallbackPage} from "./authRouter";
 
 function startServer(app: express.Express): Promise<{
   server: Server;
@@ -49,6 +49,7 @@ describe("createAuthRouter", () => {
         auth: {} as never,
         httpAuth: httpAuth as never,
         pluginBaseUrl: "http://localhost:7007/api/librechat",
+        appOrigin: "http://localhost:3000",
       }),
     );
 
@@ -72,5 +73,25 @@ describe("createAuthRouter", () => {
         server.close((error?: Error) => (error ? reject(error) : resolve()));
       });
     }
+  });
+
+  describe("renderCallbackPage", () => {
+    it("posts the result to the frontend origin, not the backend's", () => {
+      const html = renderCallbackPage("http://localhost:3000", {
+        userLabel: "alice@example.com",
+      });
+      expect(html).toContain(
+        'window.opener.postMessage(payload, "http://localhost:3000")',
+      );
+      expect(html).not.toContain("window.location.origin");
+    });
+
+    it("cannot be broken out of the script by the IdP error text", () => {
+      const html = renderCallbackPage("http://localhost:3000", {
+        error: "</script><script>alert(1)</script>",
+      });
+      expect(html.match(/<script>/g)).toHaveLength(1);
+      expect(html.match(/<\/script>/g)).toHaveLength(1);
+    });
   });
 });

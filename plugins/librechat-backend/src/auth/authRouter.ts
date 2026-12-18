@@ -31,6 +31,11 @@ export interface AuthRouterOptions {
   httpAuth: HttpAuthService;
   /** Absolute base URL of this plugin's router, e.g. https://backstage.example.com/api/librechat */
   pluginBaseUrl: string;
+  /**
+   * Origin of the Backstage frontend (app.baseUrl), the popup's opener.
+   * The callback page posts its result only to this origin.
+   */
+  appOrigin: string;
 }
 
 /**
@@ -49,7 +54,7 @@ export interface AuthRouterOptions {
  * @internal
  */
 export function createAuthRouter(options: AuthRouterOptions): express.Router {
-  const {logger, oidc, oidcClient, tokenStore, httpAuth, pluginBaseUrl} =
+  const {logger, oidcClient, tokenStore, httpAuth, pluginBaseUrl, appOrigin} =
     options;
   const router = Router();
   router.use(express.json());
@@ -108,13 +113,13 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
       logger.warn(`OIDC callback error: ${error} ${errorDescription ?? ""}`);
       res
         .status(200)
-        .send(renderCallbackPage({error: errorDescription ?? error}));
+        .send(renderCallbackPage(appOrigin, {error: errorDescription ?? error}));
       return;
     }
     if (!code || !state) {
       res
         .status(400)
-        .send(renderCallbackPage({error: "Missing code or state"}));
+        .send(renderCallbackPage(appOrigin, {error: "Missing code or state"}));
       return;
     }
 
@@ -123,7 +128,9 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
     if (!pendingAuth || Date.now() - pendingAuth.createdAt > PENDING_TTL_MS) {
       res
         .status(400)
-        .send(renderCallbackPage({error: "Authorization request expired"}));
+        .send(renderCallbackPage(appOrigin, {
+          error: "Authorization request expired",
+        }));
       return;
     }
 
@@ -155,12 +162,12 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
       });
 
       logger.info(`OIDC session established for ${pendingAuth.userEntityRef}`);
-      res.status(200).send(renderCallbackPage({userLabel}));
+      res.status(200).send(renderCallbackPage(appOrigin, {userLabel}));
     } catch (err) {
       const message =
         err instanceof Error ? err.message : "Token exchange failed";
       logger.warn(`OIDC callback exchange failed: ${message}`);
-      res.status(200).send(renderCallbackPage({error: message}));
+      res.status(200).send(renderCallbackPage(appOrigin, {error: message}));
     }
   });
 
@@ -251,15 +258,22 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
 
 /**
  * The callback page delivered inside the popup. Posts the outcome to the
- * opener window and closes itself. The opener validates event.origin
- * against the Backstage backend origin, so no token material is embedded —
- * only a display label.
+ * opener window and closes itself. The page is served from the backend
+ * origin but the opener is the frontend, which may be another origin (e.g.
+ * :3000 and :7007 in local dev), so the message targets `appOrigin`. The
+ * opener checks event.origin against the backend origin. No token material
+ * is embedded — only a display label.
  */
-function renderCallbackPage(result: {
+export function renderCallbackPage(
+  appOrigin: string,
+  result: {
   userLabel?: string;
-  error?: string;
-}): string {
-  const payload = JSON.stringify({
+    error?: string;
+  },
+): string {
+  // error_description comes straight from the query string: escape `<` so
+  // it cannot close the <script> element (reflected XSS).
+  const payload = scriptSafeJson({
     type: "librechat-oidc-callback",
     connected: !result.error,
     userLabel: result.userLabel,
@@ -278,13 +292,20 @@ function renderCallbackPage(result: {
       (function () {
         var payload = ${payload};
         if (window.opener) {
-          window.opener.postMessage(payload, window.location.origin);
+          window.opener.postMessage(payload, ${scriptSafeJson(appOrigin)});
           window.close();
         }
       })();
     </script>
   </body>
 </html>`;
+}
+
+function scriptSafeJson(value: unknown): string {
+  return JSON.stringify(value)
+    .replace(/</g, "\\u003c")
+    .replace(/\u2028/g, "\\u2028")
+    .replace(/\u2029/g, "\\u2029");
 }
 
 function escapeHtml(value: string): string {

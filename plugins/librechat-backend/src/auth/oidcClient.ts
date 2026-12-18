@@ -95,6 +95,7 @@ export class OidcClient {
       redirect_uri: options.redirectUri,
       client_id: this.config.clientId,
       code_verifier: options.codeVerifier,
+      ...this.clientSecretParam(),
     });
   }
 
@@ -106,7 +107,15 @@ export class OidcClient {
       refresh_token: refreshToken,
       client_id: this.config.clientId,
       scope: this.config.scopes.join(" "),
+      ...this.clientSecretParam(),
     });
+  }
+
+  /** client_secret_post for confidential clients; nothing for public ones. */
+  private clientSecretParam(): Record<string, string> {
+    return this.config.clientSecret
+      ? {client_secret: this.config.clientSecret}
+      : {};
   }
 
   private async tokenRequest(

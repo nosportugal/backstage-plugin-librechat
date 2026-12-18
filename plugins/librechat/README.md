@@ -103,7 +103,10 @@ By default the plugin authenticates to LibreChat with API keys (`auth.method: ap
 
 Two sides must be configured consistently:
 
-1. **Your OIDC provider** — register a public client (no client secret) with the redirect URI `https://<your-backstage>/api/librechat/auth/callback` and grant the scopes above. For Microsoft Entra ID: create an app registration, expose an API scope, and use `api://<app-id>` as `audience`.
+1. **Your OIDC provider** — register a client for Backstage with the redirect URI `https://<your-backstage>/api/librechat/auth/callback`, and let it request the LibreChat API's scope. For Microsoft Entra ID:
+   - The code is redeemed by the Backstage backend, not the browser, so the redirect URI must **not** be on the "Single-page application" platform (Entra refuses server-side redemption for SPA clients). Use the "Web" platform with a client secret (`clientSecret`), or "Mobile and desktop applications" with public client flows allowed.
+   - Set `apiScope` to the scope the LibreChat app registration exposes (e.g. `api://<librechat-app-id>/access_as_user`) and grant the Backstage client permission to it. Without it Entra issues a Microsoft Graph token, which LibreChat rejects.
+   - With v2 access tokens the `aud` claim is the LibreChat app's client ID GUID: use that as `audience`, here and in `librechat.yaml`.
 2. **LibreChat** — enable OIDC on the Agents API so it accepts your provider's tokens:
 
 ```yaml
@@ -115,7 +118,9 @@ endpoints:
         oidc:
           enabled: true
           issuer: https://login.microsoftonline.com/<tenant-id>/v2.0
-          audience: api://librechat-agents
+          audience: <librechat-app-client-id>
+          # Optional: scopes the token's scp claim must contain
+          # scope: access_as_user
 ```
 
 LibreChat matches tokens to existing users by `sub`, then `email`, `preferred_username`, or `upn` — users must already exist in LibreChat. See the [LibreChat Agents API docs](https://www.librechat.ai/docs/features/agents_api#oidc-bearer-token) for details.

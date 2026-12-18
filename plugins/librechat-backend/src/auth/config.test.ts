@@ -20,7 +20,7 @@ describe("readAuthConfig", () => {
     expect(readAuthConfig(config)).toEqual({method: "apiKey"});
   });
 
-  it("resolves oidc config with default scopes", () => {
+  it("resolves oidc config with the default scopes plus apiScope", () => {
     const config = new ConfigReader({
       librechat: {
         baseUrl: "http://localhost",
@@ -30,7 +30,9 @@ describe("readAuthConfig", () => {
           oidc: {
             issuer: "https://login.example.com/tenant/v2.0/",
             clientId: "client-1",
-            audience: "api://librechat",
+            clientSecret: "s3cret",
+            apiScope: "api://librechat/access_as_user",
+            audience: "librechat-app-id",
           },
         },
       },
@@ -40,9 +42,34 @@ describe("readAuthConfig", () => {
     expect(result.oidc).toEqual({
       issuer: "https://login.example.com/tenant/v2.0", // trailing slash stripped
       clientId: "client-1",
-      audience: "api://librechat",
-      scopes: ["openid", "profile", "email", "offline_access"],
+      clientSecret: "s3cret",
+      audience: "librechat-app-id",
+      scopes: [
+        "openid",
+        "profile",
+        "email",
+        "offline_access",
+        "api://librechat/access_as_user",
+      ],
     });
+  });
+
+  it("throws when neither apiScope nor scopes is set", () => {
+    const config = new ConfigReader({
+      librechat: {
+        baseUrl: "http://localhost",
+        agentId: "agent_1",
+        auth: {
+          method: "oidc",
+          oidc: {
+            issuer: "https://issuer.example.com",
+            clientId: "client-1",
+            audience: "aud",
+          },
+        },
+      },
+    });
+    expect(() => readAuthConfig(config)).toThrow(/apiScope/);
   });
 
   it("honours explicit scopes", () => {

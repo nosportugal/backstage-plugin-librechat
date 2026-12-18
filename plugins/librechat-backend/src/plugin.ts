@@ -60,6 +60,7 @@ export const libreChatPlugin = createBackendPlugin({
           oidcDeps = {tokenStore, oidcClient, httpAuth};
 
           const pluginBaseUrl = await discovery.getBaseUrl("librechat");
+          const appOrigin = new URL(config.getString("app.baseUrl")).origin;
           httpRouter.use(
             createAuthRouter({
               logger,
@@ -69,8 +70,16 @@ export const libreChatPlugin = createBackendPlugin({
               auth,
               httpAuth,
               pluginBaseUrl,
+              appOrigin,
             }),
           );
+          // The IdP redirects the popup here as a top-level navigation, which
+          // carries no Backstage credentials. The handler is bound to the
+          // caller by the one-time `state` from /auth/start instead.
+          httpRouter.addAuthPolicy({
+            path: "/auth/callback",
+            allow: "unauthenticated",
+          });
         }
 
         const router = createRouter({

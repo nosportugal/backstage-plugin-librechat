@@ -76,6 +76,21 @@ export interface Config {
         clientId: string;
 
         /**
+         * Client secret, for a confidential client (e.g. an Entra app whose
+         * redirect URI is on the "Web" platform). Omit for a public client.
+         * @visibility secret
+         */
+        clientSecret?: string;
+
+        /**
+         * Scope that makes the IdP issue the access token for LibreChat, e.g.
+         * api://<librechat-app-id>/<scope> in Entra ID. Added to the default
+         * scopes. Required unless `scopes` is set.
+         * @visibility backend
+         */
+        apiScope?: string;
+
+        /**
          * Expected audience of access tokens. Must match the audience configured
          * in LibreChat's endpoints.agents.remoteApi.auth.oidc.audience.
          * @visibility frontend
@@ -83,9 +98,9 @@ export interface Config {
         audience: string;
 
         /**
-         * Scopes requested during sign-in.
-         * Defaults to ['openid', 'profile', 'email', 'offline_access'].
-         * @visibility frontend
+         * Full list of scopes requested during sign-in; replaces the default
+         * ['openid', 'profile', 'email', 'offline_access', apiScope].
+         * @visibility backend
          */
         scopes?: string[];
       };

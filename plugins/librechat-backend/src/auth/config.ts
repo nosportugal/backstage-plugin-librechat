@@ -4,6 +4,8 @@ import {Config} from "@backstage/config";
 export interface OidcConfig {
   issuer: string;
   clientId: string;
+  /** Set for confidential clients (e.g. an Entra "Web" redirect URI). */
+  clientSecret?: string;
   audience: string;
   scopes: string[];
 }
@@ -14,7 +16,7 @@ export interface LibreChatAuthConfig {
   oidc?: OidcConfig;
 }
 
-const DEFAULT_SCOPES = ["openid", "profile", "email", "offline_access"];
+const BASE_SCOPES = ["openid", "profile", "email", "offline_access"];
 
 /**
  * Reads and validates `librechat.auth` from config.
@@ -63,9 +65,30 @@ export function readAuthConfig(config: Config): LibreChatAuthConfig {
     oidc: {
       issuer: oidcConfig.getString("issuer").replace(/\/+$/, ""),
       clientId: oidcConfig.getString("clientId"),
+      clientSecret: oidcConfig.getOptionalString("clientSecret"),
       audience: oidcConfig.getString("audience"),
-      scopes:
-        oidcConfig.getOptionalStringArray("scopes") ?? DEFAULT_SCOPES.slice(),
+      scopes: resolveScopes(oidcConfig),
     },
   };
+}
+
+/**
+ * Explicit `scopes` win. Otherwise the base OIDC scopes plus `apiScope`.
+ *
+ * Without an API scope, Entra ID issues the access token for Microsoft Graph
+ * (wrong audience, no `scp` for LibreChat), so LibreChat rejects it. Failing
+ * at startup is clearer than a 401 on every chat message.
+ */
+function resolveScopes(oidcConfig: Config): string[] {
+  const explicit = oidcConfig.getOptionalStringArray("scopes");
+  if (explicit) return explicit;
+  const apiScope = oidcConfig.getOptionalString("apiScope");
+  if (!apiScope) {
+    throw new Error(
+      "librechat.auth.oidc needs apiScope (e.g. api://<librechat-app-id>/<scope>) " +
+        "or an explicit scopes list: without it the identity provider issues an " +
+        "access token that is not meant for LibreChat.",
+    );
+  }
+  return [...BASE_SCOPES, apiScope];
 }
