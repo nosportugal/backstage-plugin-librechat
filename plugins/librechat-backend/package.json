@@ -1,6 +1,6 @@
 {
   "name": "@nospt/backstage-plugin-librechat-backend",
-  "version": "0.5.2",
+  "version": "0.6.0",
   "description": "Backend plugin for Backstage that proxies requests to LibreChat Agents API",
   "repository": {
     "type": "git",
@@ -40,12 +40,14 @@
     "@backstage/backend-defaults": "^0.19.1",
     "@backstage/cli": "^0.36.8",
     "@types/express": "^4.17.25",
+    "@types/jest": "^30",
     "@types/node-fetch": "^2.6.11",
     "jest": "^29.0.0 || ^30.5.2",
     "typescript": "~5.9.3"
   },
   "files": [
     "dist",
+    "migrations",
     "config.d.ts"
   ],
   "configSchema": "config.d.ts"
