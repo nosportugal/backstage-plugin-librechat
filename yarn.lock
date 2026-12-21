@@ -2243,28 +2243,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/backend-plugin-api@npm:^1.12.0":
-  version: 1.12.0
-  resolution: "@backstage/backend-plugin-api@npm:1.12.0"
-  dependencies:
-    "@backstage/cli-common": "npm:^0.3.3"
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/connections": "npm:^0.4.2"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/plugin-auth-node": "npm:^0.7.8"
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@backstage/plugin-permission-node": "npm:^0.11.6"
-    "@backstage/types": "npm:^1.2.2"
-    "@types/express": "npm:^4.17.6"
-    "@types/json-schema": "npm:^7.0.6"
-    "@types/luxon": "npm:^3.0.0"
-    knex: "npm:^3.0.0"
-    luxon: "npm:^3.0.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-  checksum: 8872a80087a4f5d1565f5be9dafe55b1847544bcf923c607b4c915fdd29e45f4f94a4b9d6b489a688ad0c9a92849275dcf3a5279889507b12eaa30423abb1356
-  languageName: node
-  linkType: hard
-
 "@backstage/backend-plugin-api@npm:^1.12.1":
   version: 1.12.1
   resolution: "@backstage/backend-plugin-api@npm:1.12.1"
@@ -2287,21 +2265,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/catalog-client@npm:^1.16.4":
-  version: 1.16.4
-  resolution: "@backstage/catalog-client@npm:1.16.4"
-  dependencies:
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/filter-predicates": "npm:^0.2.1"
-    "@backstage/plugin-catalog-common": "npm:^1.2.2"
-    cross-fetch: "npm:^4.0.0"
-    lodash: "npm:^4.17.21"
-    uri-template: "npm:^2.0.0"
-  checksum: 56c1355c54f1c922972ae33c610077e6c9192b3c9fd70f940cc3e37f5677a191b2e9357cdae45c76c88151e2a54a45b85ea9402f32ca1d9e75b95b88b97460bc
-  languageName: node
-  linkType: hard
-
 "@backstage/catalog-client@npm:^1.16.5":
   version: 1.16.5
   resolution: "@backstage/catalog-client@npm:1.16.5"
@@ -2317,20 +2280,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/catalog-model@npm:^1.10.3":
-  version: 1.10.3
-  resolution: "@backstage/catalog-model@npm:1.10.3"
-  dependencies:
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    ajv: "npm:^8.10.0"
-    ajv-errors: "npm:^3.0.0"
-    lodash: "npm:^4.17.21"
-    zod: "npm:^4.0.0"
-  checksum: 29b24929b387e558ae2acf267dfa05b1bb0408ecd0cfcfcdca5284b3b57d8d7147eaebdf04e2574c457398f2a0795bc59031277cfd2a709fc0b9955092d8f179
-  languageName: node
-  linkType: hard
-
 "@backstage/catalog-model@npm:^1.10.4":
   version: 1.10.4
   resolution: "@backstage/catalog-model@npm:1.10.4"
@@ -2341,16 +2290,6 @@ __metadata:
     lodash: "npm:^4.17.21"
     zod: "npm:^4.0.0"
   checksum: 57c87642b10f83944162f6ec62d415dea641837f9fd2073b43545ef098ec62b042f527677ac8040ed9820d88ef20e033e63438e687de4b9c7967b22a9e6b3b51
-  languageName: node
-  linkType: hard
-
-"@backstage/cli-common@npm:^0.3.3":
-  version: 0.3.3
-  resolution: "@backstage/cli-common@npm:0.3.3"
-  dependencies:
-    "@backstage/errors": "npm:^1.4.0"
-    cross-spawn: "npm:^7.0.3"
-  checksum: ad0b362c0ed0a6796b1ce45f64046ece18310b8fdf901e3282f6ce72ba3f90bc574075a0ed80f65a55248fdb28906df5de017ef0fa243645a36ce7193f6d63ec
   languageName: node
   linkType: hard
 
@@ -2874,17 +2813,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/config@npm:^1.3.11":
-  version: 1.3.11
-  resolution: "@backstage/config@npm:1.3.11"
-  dependencies:
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    ms: "npm:^2.1.3"
-  checksum: e3bd307965fd6d105d754ab8d73b03f36a59189637afa6a2ef415afc7f67f42c6c4bb5163fa836cd4f1879cb971ac170a5635c700f932a6c400b79e8df84221c
-  languageName: node
-  linkType: hard
-
 "@backstage/config@npm:^1.3.12":
   version: 1.3.12
   resolution: "@backstage/config@npm:1.3.12"
@@ -2893,18 +2821,6 @@ __metadata:
     "@backstage/types": "npm:^1.2.3"
     ms: "npm:^2.1.3"
   checksum: 66bd0908efd5c6c0d9bd0d31b5355ae41d1ce358a79ab24d59561329ecf5d5bc75edfd6cebb21251b5830f48b167dbe92c30434a4e3db994de99aa7f7700e953
-  languageName: node
-  linkType: hard
-
-"@backstage/connections@npm:^0.4.2":
-  version: 0.4.2
-  resolution: "@backstage/connections@npm:0.4.2"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    zod: "npm:^4.0.0"
-  checksum: 9d6ab09796193e9f4d07a001252c790ea4ab69f45c4ac3ac2e7f875a07ea0e8ec632ae54a09cfbd63e7e99f7eda52f36d71660254274cbca6bebdcf8b32256b2
   languageName: node
   linkType: hard
 
@@ -2949,66 +2865,6 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 43a1b2829fbcc4c59f328f7e3370fac12dbe63603988c3173ee3136cd7c960402b88085258b2f192ce78a0cab020ba5dfb9e2618709b51d9b2b230707727f29c
-  languageName: node
-  linkType: hard
-
-"@backstage/core-components@npm:^0.18.16":
-  version: 0.18.16
-  resolution: "@backstage/core-components@npm:0.18.16"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/core-plugin-api": "npm:^1.13.0"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/theme": "npm:^0.7.4"
-    "@backstage/ui": "npm:^0.20.0"
-    "@backstage/version-bridge": "npm:^1.1.0"
-    "@dagrejs/dagre": "npm:^1.1.4"
-    "@date-io/core": "npm:^1.3.13"
-    "@material-table/core": "npm:^3.1.0"
-    "@material-ui/core": "npm:^4.12.2"
-    "@material-ui/icons": "npm:^4.9.1"
-    "@material-ui/lab": "npm:4.0.0-alpha.61"
-    "@react-hookz/web": "npm:^24.0.0"
-    "@testing-library/dom": "npm:^10.0.0"
-    "@testing-library/react": "npm:^16.0.0"
-    "@types/react-sparklines": "npm:^1.7.0"
-    ansi-regex: "npm:^6.0.1"
-    classnames: "npm:^2.2.6"
-    csstype: "npm:^3.0.2"
-    d3-selection: "npm:^3.0.0"
-    d3-shape: "npm:^3.0.0"
-    d3-zoom: "npm:^3.0.0"
-    js-yaml: "npm:^5.0.0"
-    linkify-react: "npm:4.3.2"
-    linkifyjs: "npm:4.3.2"
-    lodash: "npm:^4.17.21"
-    parse5: "npm:^6.0.0"
-    qs: "npm:^6.15.2"
-    rc-progress: "npm:3.5.1"
-    react-full-screen: "npm:^1.1.1"
-    react-helmet: "npm:6.1.0"
-    react-hook-form: "npm:^7.12.2"
-    react-idle-timer: "npm:5.7.3"
-    react-markdown: "npm:^8.0.0"
-    react-sparklines: "npm:^1.7.0"
-    react-syntax-highlighter: "npm:^15.4.5"
-    react-use: "npm:^17.3.2"
-    react-virtualized-auto-sizer: "npm:^1.0.11"
-    react-window: "npm:^1.8.6"
-    rehype-raw: "npm:^6.0.0"
-    rehype-sanitize: "npm:^5.0.0"
-    remark-gfm: "npm:^3.0.1"
-    zen-observable: "npm:^0.10.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-  peerDependencies:
-    "@types/react": ^17.0.0 || ^18.0.0
-    react: ^17.0.0 || ^18.0.0
-    react-dom: ^17.0.0 || ^18.0.0
-    react-router-dom: ^6.30.2
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: d9dbadeb80d47e460697784ec8dde67b175b0bf3475d898f1b68db3196e97e73e63d2ab912cd8725bcf71e0ef9c44c52c9b6baeb6b5eb16e8c2695812f932693
   languageName: node
   linkType: hard
 
@@ -3072,29 +2928,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/core-plugin-api@npm:^1.13.0":
-  version: 1.13.0
-  resolution: "@backstage/core-plugin-api@npm:1.13.0"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/types": "npm:^1.2.2"
-    "@backstage/version-bridge": "npm:^1.1.0"
-    history: "npm:^5.0.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-  peerDependencies:
-    "@types/react": ^17.0.0 || ^18.0.0
-    react: ^17.0.0 || ^18.0.0
-    react-dom: ^17.0.0 || ^18.0.0
-    react-router-dom: ^6.30.2
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 50935650f17b2dd7f36c5f8f57a6e563234c6b57ff5e7443f5269cc932f7eaa4b547e9e57fab9feb01ba7b2a313f584b5306322163e2ce8d2a9e86c456eb71b1
-  languageName: node
-  linkType: hard
-
 "@backstage/core-plugin-api@npm:^1.13.1":
   version: 1.13.1
   resolution: "@backstage/core-plugin-api@npm:1.13.1"
@@ -3118,16 +2951,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/errors@npm:^1.4.0":
-  version: 1.4.0
-  resolution: "@backstage/errors@npm:1.4.0"
-  dependencies:
-    "@backstage/types": "npm:^1.2.2"
-    serialize-error: "npm:^8.0.1"
-  checksum: 568be2394d8b2e8ec9a841ece93093b4c97f2d21d01fd579bf4ed15e1159a0313789d6351d5882f1512425da43ae880a23b0f2b2a4a004d6280476134ca8f881
-  languageName: node
-  linkType: hard
-
 "@backstage/errors@npm:^1.4.1":
   version: 1.4.1
   resolution: "@backstage/errors@npm:1.4.1"
@@ -3145,19 +2968,6 @@ __metadata:
     "@manypkg/get-packages": "npm:^1.1.3"
     minimatch: "npm:^11.0.1"
   checksum: 4bcfc186039d625d9e034c9a59e1c742280de3d531c92acd332ecf38c78a22426c6bcee9e9f15eae1d3cdf6bc075e27d67c7c82001faa2d4ea96ed8eee625f88
-  languageName: node
-  linkType: hard
-
-"@backstage/filter-predicates@npm:^0.2.1":
-  version: 0.2.1
-  resolution: "@backstage/filter-predicates@npm:0.2.1"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    zod: "npm:^3.25.76 || ^4.0.0"
-    zod-validation-error: "npm:^5.0.0"
-  checksum: ebf383ae2d324f42ecc12d4cc7884772fcd3b3f0bcb9362d54fa21e71c37d817499bd989a95f623d46642ce2d4201ee5af30dcd154356c044990fa7fd6c38d9e
   languageName: node
   linkType: hard
 
@@ -3240,28 +3050,6 @@ __metadata:
     "@types/react":
       optional: true
   checksum: 0023f63a62c3827abf8308d0250677b5014b5a74ed1b78534774884cf8b3072101be7e4aea105404cfc9d74c9b85fed595570470ef0897c1bca558cc461e3a2f
-  languageName: node
-  linkType: hard
-
-"@backstage/frontend-plugin-api@npm:^1.0.0":
-  version: 1.0.0
-  resolution: "@backstage/frontend-plugin-api@npm:1.0.0"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/filter-predicates": "npm:^0.2.1"
-    "@backstage/types": "npm:^1.2.2"
-    "@backstage/version-bridge": "npm:^1.1.0"
-    "@standard-schema/spec": "npm:^1.1.0"
-  peerDependencies:
-    "@types/react": ^18.0.0
-    react: ^18.0.0
-    react-dom: ^18.0.0
-    react-router-dom: ^6.30.2 || ^7.18.3
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 2b90e1b722508abfb0e1c62ac3b829c97b6f08b0d038edd6fe131e08e893e821f3f907e9920786616d24a1407a96931d46c218892ba86ff3f4d6fb63696879aa
   languageName: node
   linkType: hard
 
@@ -3419,29 +3207,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-auth-node@npm:^0.7.8":
-  version: 0.7.8
-  resolution: "@backstage/plugin-auth-node@npm:0.7.8"
-  dependencies:
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
-    "@backstage/catalog-client": "npm:^1.16.4"
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    "@types/express": "npm:^4.17.6"
-    "@types/passport": "npm:^1.0.3"
-    express: "npm:^4.22.0"
-    jose: "npm:^6.1.0"
-    lodash: "npm:^4.17.21"
-    passport: "npm:^0.7.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-    zod-to-json-schema: "npm:^3.25.1"
-    zod-validation-error: "npm:^5.0.0"
-  checksum: 29b947078f1ea0c2878b29310ffbddc920ae056b57d180ec104d5f5ccd0aa2e08f537b63e4ed1bddf9884fdaf3d6a90dbf499e9bbc4fc20d279f456d7da3ce46
-  languageName: node
-  linkType: hard
-
 "@backstage/plugin-auth-node@npm:^0.8.0":
   version: 0.8.0
   resolution: "@backstage/plugin-auth-node@npm:0.8.0"
@@ -3461,17 +3226,6 @@ __metadata:
     passport: "npm:^0.7.0"
     zod: "npm:^4.2.0"
   checksum: bb3602a9580e1bda20f7da95905ec0d714ca39a3b56e74a645f816114db10097fde8da12df6460fa4b53a6a0311bd87579dc22ae1e7d4aad4210a0cb4ddebed8
-  languageName: node
-  linkType: hard
-
-"@backstage/plugin-catalog-common@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "@backstage/plugin-catalog-common@npm:1.2.2"
-  dependencies:
-    "@backstage/catalog-model": "npm:^1.10.3"
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@backstage/plugin-search-common": "npm:^1.2.27"
-  checksum: 4b37a52e046f2616a4090c02e09cf0f7603f593d072e4e58c382b15f3613ae3867c3217f20fb23ab452782af81b9125a6f1d0df0564b9979ec3124bfd2c6773d
   languageName: node
   linkType: hard
 
@@ -3503,20 +3257,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-permission-common@npm:^0.9.13":
-  version: 0.9.13
-  resolution: "@backstage/plugin-permission-common@npm:0.9.13"
-  dependencies:
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/types": "npm:^1.2.2"
-    cross-fetch: "npm:^4.0.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-    zod-to-json-schema: "npm:^3.25.1"
-  checksum: 0ed421617d75387b800f73a0528de1dd084dc51cca9f4b32a59ce2a8cdb3d857e1e0818dfa59b2df04ff2b20bdb42b25ef4703c3d696202b4b0c0f9fb5005eef
-  languageName: node
-  linkType: hard
-
 "@backstage/plugin-permission-common@npm:^0.9.14":
   version: 0.9.14
   resolution: "@backstage/plugin-permission-common@npm:0.9.14"
@@ -3528,24 +3268,6 @@ __metadata:
     zod: "npm:^3.25.76 || ^4.0.0"
     zod-to-json-schema: "npm:^3.25.1"
   checksum: 118bdc6c206d0077cf2303652457bd8b47f79e58ef5a4b83883b42d95bc2d299530e4d73b1371c71d1aa9b885aeb406382f389f1ce5f8c64a1cd361e4274cf24
-  languageName: node
-  linkType: hard
-
-"@backstage/plugin-permission-node@npm:^0.11.6":
-  version: 0.11.6
-  resolution: "@backstage/plugin-permission-node@npm:0.11.6"
-  dependencies:
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
-    "@backstage/config": "npm:^1.3.11"
-    "@backstage/errors": "npm:^1.4.0"
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@standard-schema/spec": "npm:^1.1.0"
-    "@types/express": "npm:^4.17.6"
-    express: "npm:^4.22.0"
-    express-promise-router: "npm:^4.1.0"
-    zod: "npm:^3.25.76 || ^4.0.0"
-    zod-to-json-schema: "npm:^3.25.1"
-  checksum: b4c8065869ad6c4b3ddde769e80864b57ab7bf20fe12f7742a15def38a103ef421a7fdfbae35b048c6e0980b1654c7fb53d850444bcf89b29a212cdda3259d35
   languageName: node
   linkType: hard
 
@@ -3588,16 +3310,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/plugin-search-common@npm:^1.2.27":
-  version: 1.2.27
-  resolution: "@backstage/plugin-search-common@npm:1.2.27"
-  dependencies:
-    "@backstage/plugin-permission-common": "npm:^0.9.13"
-    "@backstage/types": "npm:^1.2.2"
-  checksum: b4372fe21bb22684105ae301acc68c9fda5890de6506a0d2849bba039c98363a039e50ec23134c938c6e2e27aa3d2645d68f773145fd89706edd883e90568f70
-  languageName: node
-  linkType: hard
-
 "@backstage/plugin-search-common@npm:^1.2.28":
   version: 1.2.28
   resolution: "@backstage/plugin-search-common@npm:1.2.28"
@@ -3612,26 +3324,6 @@ __metadata:
   version: 0.0.17
   resolution: "@backstage/release-manifests@npm:0.0.17"
   checksum: 20a8c16c23bd6459ac3b40c74fb36e50ef388f6029e3553365ce3d886d131c7fb84cb4bd3f3505b86b51a29fb552166ea1edc64b999d97878f43de6b0636f57b
-  languageName: node
-  linkType: hard
-
-"@backstage/theme@npm:^0.7.4":
-  version: 0.7.4
-  resolution: "@backstage/theme@npm:0.7.4"
-  dependencies:
-    "@emotion/react": "npm:^11.10.5"
-    "@emotion/styled": "npm:^11.10.5"
-    "@mui/material": "npm:^5.12.2"
-  peerDependencies:
-    "@material-ui/core": ^4.12.2
-    "@types/react": ^18.0.0
-    react: ^18.0.0
-    react-dom: ^18.0.0
-    react-router-dom: ^6.30.2
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: 5610ce89d7f8df796684100fbc85ebd7ff4f18b81c632b15563064f2c2285728d6419f17099940154588a7ba30cb7511d19ec8b5af2f948a3233313bd207503b
   languageName: node
   linkType: hard
 
@@ -3656,42 +3348,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@backstage/types@npm:^1.2.2":
-  version: 1.2.2
-  resolution: "@backstage/types@npm:1.2.2"
-  checksum: 3c947cf83c058a56b0cfd90d91483e9a5c1c913f7978a0d5a3c0fd9b502d08e9bdf279afba626826eee84159e698ee4cdaa70040789ac47fc8a25df9f1925612
-  languageName: node
-  linkType: hard
-
 "@backstage/types@npm:^1.2.3":
   version: 1.2.3
   resolution: "@backstage/types@npm:1.2.3"
   checksum: 403a527753d8c1ac6e7b9b7633ef225e2cf4cdcc27b08565f6c3d83c6365cb8282b1bf2cbf8e64e4c4a1c6ec8e8c39bcf33fe00a0c81272a39735e52abce8e23
-  languageName: node
-  linkType: hard
-
-"@backstage/ui@npm:^0.20.0":
-  version: 0.20.0
-  resolution: "@backstage/ui@npm:0.20.0"
-  dependencies:
-    "@backstage/version-bridge": "npm:^1.1.0"
-    "@braintree/sanitize-url": "npm:^7.1.2"
-    "@internationalized/date": "npm:^3.12.0"
-    "@remixicon/react": "npm:>=4.6.0 <4.9.0"
-    "@tanstack/react-table": "npm:^8.21.3"
-    clsx: "npm:^2.1.1"
-    marked: "npm:^15.0.12"
-    react-aria: "npm:~3.53.0"
-    react-aria-components: "npm:~1.22.0"
-    react-stately: "npm:~3.51.0"
-  peerDependencies:
-    "@types/react": ^18.0.0
-    react: ^18.0.0
-    react-dom: ^18.0.0
-  peerDependenciesMeta:
-    "@types/react":
-      optional: true
-  checksum: d85af249a65455891234032e955fd9c229f3d9d4215652c42c633e857f0036e516611e6f95e9ca838f23ac298deebd8a6f62616d5e994d4b828148cef8d2ef00
   languageName: node
   linkType: hard
 
@@ -6195,9 +5855,9 @@ __metadata:
   resolution: "@nospt/backstage-plugin-librechat-backend@workspace:plugins/librechat-backend"
   dependencies:
     "@backstage/backend-defaults": "npm:^0.20.0"
-    "@backstage/backend-plugin-api": "npm:^1.12.0"
+    "@backstage/backend-plugin-api": "npm:^1.12.1"
     "@backstage/cli": "npm:^0.37.0"
-    "@backstage/config": "npm:^1.3.11"
+    "@backstage/config": "npm:^1.3.12"
     "@types/express": "npm:^4.17.25"
     "@types/node-fetch": "npm:^2.6.11"
     better-sqlite3: "npm:^13.2.0"
@@ -6214,12 +5874,12 @@ __metadata:
   resolution: "@nospt/backstage-plugin-librechat@workspace:plugins/librechat"
   dependencies:
     "@backstage/cli": "npm:^0.37.0"
-    "@backstage/config": "npm:^1.3.11"
+    "@backstage/config": "npm:^1.3.12"
     "@backstage/core-app-api": "npm:^1.20.9"
-    "@backstage/core-components": "npm:^0.18.16"
+    "@backstage/core-components": "npm:^0.18.17"
     "@backstage/frontend-dev-utils": "npm:^1.0.1"
-    "@backstage/frontend-plugin-api": "npm:^1.0.0"
-    "@backstage/theme": "npm:^0.7.4"
+    "@backstage/frontend-plugin-api": "npm:^1.1.0"
+    "@backstage/theme": "npm:^0.7.5"
     "@backstage/ui": "npm:^0.20.1"
     "@jest/environment-jsdom-abstract": "npm:^30.5.2"
     "@jest/globals": "npm:^30.5.2"
@@ -10442,15 +10102,6 @@ __metadata:
   version: 7.1.4
   resolution: "agent-base@npm:7.1.4"
   checksum: c2c9ab7599692d594b6a161559ada307b7a624fa4c7b03e3afdb5a5e31cd0e53269115b620fcab024c5ac6a6f37fa5eb2e004f076ad30f5f7e6b8b671f7b35fe
-  languageName: node
-  linkType: hard
-
-"ajv-errors@npm:^3.0.0":
-  version: 3.0.0
-  resolution: "ajv-errors@npm:3.0.0"
-  peerDependencies:
-    ajv: ^8.0.1
-  checksum: f3d864ebd4bc0b51ad622b5a889cc8903000295eaa058d59c2102f293fe126c3d901419da143eaa817b863cac2e92ae2ef6f55e6c31d07bf272099afe73961ae
   languageName: node
   linkType: hard
 
@@ -18222,16 +17873,6 @@ __metadata:
   languageName: node
   linkType: hard
 
-"linkify-react@npm:4.3.2":
-  version: 4.3.2
-  resolution: "linkify-react@npm:4.3.2"
-  peerDependencies:
-    linkifyjs: ^4.0.0
-    react: ">= 15.0.0"
-  checksum: 6f1e5fa28129bfa2c9fe7568a63c4cc8453cfa7de9f401a33b9bf6826b8d7ecccbb054cfe54c0b3f7c39d36b410189a9adcf438667c3e6443afda8bd2e4b36df
-  languageName: node
-  linkType: hard
-
 "linkify-react@npm:4.4.0":
   version: 4.4.0
   resolution: "linkify-react@npm:4.4.0"
@@ -18239,13 +17880,6 @@ __metadata:
     linkifyjs: 4.4.0
     react: ">= 15.0.0"
   checksum: d67cc5cfce04b34eaa0bc40cecfe4f296983600eab8750a26e7c6be46c1500d8f1f36515f281c1708404df0afb1dcb1b31aac7081f25f9c0fef20f5fb0de0b41
-  languageName: node
-  linkType: hard
-
-"linkifyjs@npm:4.3.2":
-  version: 4.3.2
-  resolution: "linkifyjs@npm:4.3.2"
-  checksum: 1a85e6b368304a4417567fe5e38651681e3e82465590836942d1b4f3c834cc35532898eb1e2479f6337d9144b297d418eb708b6be8ed0b3dc3954a3588e07971
   languageName: node
   linkType: hard
 
