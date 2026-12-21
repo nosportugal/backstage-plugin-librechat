@@ -33,12 +33,16 @@ describe("readAuthConfig", () => {
             clientSecret: "s3cret",
             apiScope: "api://librechat/access_as_user",
             audience: "librechat-app-id",
+            excludedUserEntityRefs: ["user:default/guest"],
           },
         },
       },
     });
     const result = readAuthConfig(config);
-    expect(result.method).toBe("oidc");
+    expect(result).toMatchObject({
+      method: "oidc",
+      excludedUserEntityRefs: ["user:default/guest"],
+    });
     expect(result.oidc).toEqual({
       issuer: "https://login.example.com/tenant/v2.0", // trailing slash stripped
       clientId: "client-1",

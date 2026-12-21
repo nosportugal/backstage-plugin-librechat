@@ -101,6 +101,8 @@ librechat:
 
 By default the plugin authenticates to LibreChat with API keys (`auth.method: apiKey`, the original behaviour). Setting `auth.method: oidc` switches the deployment to OpenID Connect: users click **Sign in** in the chat Settings tab, complete a PKCE flow in a popup, and the backend holds the resulting refresh token — injecting access tokens into upstream calls itself, so token material never reaches the browser.
 
+If several people can sign in to Backstage as the same guest or test persona, list every shared canonical user ref (for example `user:default/guest`) under `librechat.auth.oidc.excludedUserEntityRefs`. OIDC sessions belong to individual Backstage identities: excluded users cannot create, inspect, refresh, delete or use a LibreChat OIDC session.
+
 Two sides must be configured consistently:
 
 1. **Your OIDC provider** — register a client for Backstage with the redirect URI `https://<your-backstage>/api/librechat/auth/callback`, and let it request the LibreChat API's scope. For Microsoft Entra ID:

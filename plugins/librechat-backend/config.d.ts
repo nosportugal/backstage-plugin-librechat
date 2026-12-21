@@ -103,6 +103,13 @@ export interface Config {
          * @visibility backend
          */
         scopes?: string[];
+
+        /**
+         * Canonical Backstage user entity refs shared by multiple people (guest
+         * or test personas). These identities cannot create or use OIDC sessions.
+         * @visibility backend
+         */
+        excludedUserEntityRefs?: string[];
       };
     };
   };

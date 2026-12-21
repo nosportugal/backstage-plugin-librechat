@@ -1,34 +1,40 @@
-import {
-  AuthService,
-  HttpAuthService,
-  LoggerService,
-} from "@backstage/backend-plugin-api";
+import {LoggerService} from "@backstage/backend-plugin-api";
 import express from "express";
 import Router from "express-promise-router";
 import {OidcClient, validateAccessTokenClaims} from "./oidcClient";
-import {OidcConfig} from "./config";
 import {OidcTokenStore} from "./tokenStore";
 import {codeChallengeFor, generateCodeVerifier, generateState} from "./pkce";
+import {OidcUserResolver} from "./user";
 
 /** How long a pending authorization request stays valid. */
 const PENDING_TTL_MS = 10 * 60 * 1000;
 /** Refresh the stored access token when it expires within this window. */
 const REFRESH_LEEWAY_MS = 60 * 1000;
 
+// A same-origin asset can run under the portal's existing script-src policy.
+const CALLBACK_SCRIPT = `
+(() => {
+  const {librechatCallback, appOrigin} = document.body.dataset;
+  if (window.opener) {
+    window.opener.postMessage(JSON.parse(librechatCallback), appOrigin);
+    window.close();
+  }
+})();
+`;
+
 interface PendingAuth {
   userEntityRef: string;
   codeVerifier: string;
+  browserNonce: string;
   createdAt: number;
 }
 
 /** @internal */
 export interface AuthRouterOptions {
   logger: LoggerService;
-  oidc: OidcConfig;
   oidcClient: OidcClient;
   tokenStore: OidcTokenStore;
-  auth: AuthService;
-  httpAuth: HttpAuthService;
+  resolveOidcUser: OidcUserResolver;
   /** Absolute base URL of this plugin's router, e.g. https://backstage.example.com/api/librechat */
   pluginBaseUrl: string;
   /**
@@ -54,12 +60,20 @@ export interface AuthRouterOptions {
  * @internal
  */
 export function createAuthRouter(options: AuthRouterOptions): express.Router {
-  const {logger, oidcClient, tokenStore, httpAuth, pluginBaseUrl, appOrigin} =
+  const {logger, oidcClient, tokenStore, resolveOidcUser, pluginBaseUrl, appOrigin} =
     options;
   const router = Router();
-  router.use(express.json());
 
-  const redirectUri = `${pluginBaseUrl.replace(/\/+$/, "")}/auth/callback`;
+  const callbackUrl = new URL(
+    `${pluginBaseUrl.replace(/\/+$/, "")}/auth/callback`,
+  );
+  const redirectUri = callbackUrl.href;
+  const cookieOptions: express.CookieOptions = {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: callbackUrl.protocol === "https:",
+    path: callbackUrl.pathname,
+  };
 
   // In-memory pending requests, keyed by `state`. Popups complete within
   // minutes; persistence across restarts is not required.
@@ -72,24 +86,28 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
     }
   }
 
-  async function requireUserEntityRef(req: express.Request): Promise<string> {
-    const credentials = await httpAuth.credentials(req, {allow: ["user"]});
-    const userEntityRef = credentials.principal.userEntityRef;
-    return userEntityRef;
-  }
-
   router.get("/auth/start", async (req, res) => {
-    const userEntityRef = await requireUserEntityRef(req);
+    const userEntityRef = await resolveOidcUser(req, res);
+    if (!userEntityRef) return;
     sweepPending();
 
     const state = generateState();
     const codeVerifier = generateCodeVerifier();
-    pending.set(state, {userEntityRef, codeVerifier, createdAt: Date.now()});
-
+    const browserNonce = generateState();
     const url = await oidcClient.buildAuthorizationUrl({
       redirectUri,
       state,
       codeChallenge: codeChallengeFor(codeVerifier),
+    });
+    pending.set(state, {
+      userEntityRef,
+      codeVerifier,
+      browserNonce,
+      createdAt: Date.now(),
+    });
+    res.set("Cache-Control", "no-store").cookie(browserCookieName(state), browserNonce, {
+      ...cookieOptions,
+      maxAge: PENDING_TTL_MS,
     });
     logger.debug(`OIDC start for ${userEntityRef}`);
 
@@ -101,36 +119,50 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
     res.redirect(url);
   });
 
+  router.get("/auth/callback.js", (_req, res) => {
+    res.type("js").send(CALLBACK_SCRIPT);
+  });
+
   router.get("/auth/callback", async (req, res) => {
-    const {
-      code,
-      state,
-      error,
-      error_description: errorDescription,
-    } = req.query as Record<string, string | undefined>;
+    const {code, state, error, error_description: errorDescription} = req.query;
+    res.set({"Cache-Control": "no-store", "Referrer-Policy": "no-referrer"});
 
-    if (error) {
-      logger.warn(`OIDC callback error: ${error} ${errorDescription ?? ""}`);
-      res
-        .status(200)
-        .send(renderCallbackPage(appOrigin, {error: errorDescription ?? error}));
-      return;
-    }
-    if (!code || !state) {
-      res
-        .status(400)
-        .send(renderCallbackPage(appOrigin, {error: "Missing code or state"}));
+    const pendingAuth = typeof state === "string" ? pending.get(state) : undefined;
+    if (
+      typeof state !== "string" ||
+      !pendingAuth ||
+      Date.now() - pendingAuth.createdAt >= PENDING_TTL_MS
+    ) {
+      if (typeof state === "string" && pendingAuth) pending.delete(state);
+      res.status(400).send(renderCallbackPage(appOrigin, {
+        error: "Authorization request expired or invalid",
+      }));
       return;
     }
 
-    const pendingAuth = pending.get(state);
+    const cookieName = browserCookieName(state);
+    // Both the name and value are URL-safe tokens set by this router.
+    const expectedCookie = `${cookieName}=${pendingAuth.browserNonce}`;
+    const cookies = req.headers.cookie?.split(";");
+    if (!cookies?.some(cookie => cookie.trim() === expectedCookie)) {
+      res.status(400).send(renderCallbackPage(appOrigin, {
+        error: "Sign-in must finish in the browser that started it",
+      }));
+      return;
+    }
+
     pending.delete(state);
-    if (!pendingAuth || Date.now() - pendingAuth.createdAt > PENDING_TTL_MS) {
-      res
-        .status(400)
-        .send(renderCallbackPage(appOrigin, {
-          error: "Authorization request expired",
-        }));
+    res.clearCookie(cookieName, cookieOptions);
+    if (typeof error === "string" && error) {
+      const message = typeof errorDescription === "string" && errorDescription
+        ? errorDescription
+        : error;
+      logger.warn(`OIDC callback error: ${error}`);
+      res.send(renderCallbackPage(appOrigin, {error: message}));
+      return;
+    }
+    if (typeof code !== "string" || !code) {
+      res.status(400).send(renderCallbackPage(appOrigin, {error: "Missing authorization code"}));
       return;
     }
 
@@ -172,7 +204,8 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
   });
 
   router.get("/auth/status", async (req, res) => {
-    const userEntityRef = await requireUserEntityRef(req);
+    const userEntityRef = await resolveOidcUser(req, res);
+    if (!userEntityRef) return;
     const session = await getFreshSession(userEntityRef);
     if (!session) {
       res.json({connected: false});
@@ -186,7 +219,8 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
   });
 
   router.post("/auth/refresh", async (req, res) => {
-    const userEntityRef = await requireUserEntityRef(req);
+    const userEntityRef = await resolveOidcUser(req, res);
+    if (!userEntityRef) return;
     const session = await getFreshSession(userEntityRef, true);
     if (!session) {
       res.status(401).json({error: "not_connected"});
@@ -200,7 +234,8 @@ export function createAuthRouter(options: AuthRouterOptions): express.Router {
   });
 
   router.post("/auth/logout", async (req, res) => {
-    const userEntityRef = await requireUserEntityRef(req);
+    const userEntityRef = await resolveOidcUser(req, res);
+    if (!userEntityRef) return;
     await tokenStore.delete(userEntityRef);
     logger.info(`OIDC session deleted for ${userEntityRef}`);
     res.status(204).end();
@@ -271,41 +306,30 @@ export function renderCallbackPage(
     error?: string;
   },
 ): string {
-  // error_description comes straight from the query string: escape `<` so
-  // it cannot close the <script> element (reflected XSS).
-  const payload = scriptSafeJson({
-    type: "librechat-oidc-callback",
-    connected: !result.error,
-    userLabel: result.userLabel,
-    error: result.error,
-  });
+  const payload = escapeHtml(
+    JSON.stringify({
+      type: "librechat-oidc-callback",
+      connected: !result.error,
+      userLabel: result.userLabel,
+      error: result.error,
+    }),
+  );
   return `<!doctype html>
 <html>
   <head><meta charset="utf-8"><title>LibreChat sign-in</title></head>
-  <body>
+  <body data-app-origin="${escapeHtml(appOrigin)}" data-librechat-callback="${payload}">
     <p>${
       result.error
         ? `Sign-in failed: ${escapeHtml(result.error)}. You can close this window.`
         : "Sign-in complete. This window will close automatically."
     }</p>
-    <script>
-      (function () {
-        var payload = ${payload};
-        if (window.opener) {
-          window.opener.postMessage(payload, ${scriptSafeJson(appOrigin)});
-          window.close();
-        }
-      })();
-    </script>
+    <script src="./callback.js" defer></script>
   </body>
 </html>`;
 }
 
-function scriptSafeJson(value: unknown): string {
-  return JSON.stringify(value)
-    .replace(/</g, "\\u003c")
-    .replace(/\u2028/g, "\\u2028")
-    .replace(/\u2029/g, "\\u2029");
+function browserCookieName(state: string): string {
+  return `librechat_oidc_${state}`;
 }
 
 function escapeHtml(value: string): string {

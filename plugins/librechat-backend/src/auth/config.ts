@@ -11,10 +11,9 @@ export interface OidcConfig {
 }
 
 /** Resolved auth configuration for the plugin. @internal */
-export interface LibreChatAuthConfig {
-  method: "apiKey" | "oidc";
-  oidc?: OidcConfig;
-}
+export type LibreChatAuthConfig =
+  | {method: "apiKey"; oidc?: never}
+  | {method: "oidc"; oidc: OidcConfig; excludedUserEntityRefs: string[]};
 
 const BASE_SCOPES = ["openid", "profile", "email", "offline_access"];
 
@@ -62,6 +61,8 @@ export function readAuthConfig(config: Config): LibreChatAuthConfig {
 
   return {
     method: "oidc",
+    excludedUserEntityRefs:
+      oidcConfig.getOptionalStringArray("excludedUserEntityRefs") ?? [],
     oidc: {
       issuer: oidcConfig.getString("issuer").replace(/\/+$/, ""),
       clientId: oidcConfig.getString("clientId"),

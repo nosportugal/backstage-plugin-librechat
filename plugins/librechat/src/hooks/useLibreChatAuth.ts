@@ -153,7 +153,7 @@ export function useLibreChatAuth(): LibreChatAuthState {
     try {
       const response = await fetchApi.fetch(
         `${backendBaseUrl}/api/librechat/auth/start`,
-        {headers: {Accept: "application/json"}},
+        {credentials: "include", headers: {Accept: "application/json"}},
       );
       if (!response.ok) {
         const data = (await response.json().catch(() => ({}))) as {
@@ -190,7 +190,7 @@ export function useLibreChatAuth(): LibreChatAuthState {
         popupRef.current = null;
       };
       function onMessage(event: MessageEvent) {
-        if (event.origin !== expectedOrigin) return;
+        if (event.origin !== expectedOrigin || event.source !== popup) return;
         const data = event.data as CallbackMessage;
         if (data?.type !== "librechat-oidc-callback") return;
         cleanup();

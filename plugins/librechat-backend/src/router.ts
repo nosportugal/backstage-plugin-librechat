@@ -1,4 +1,4 @@
-import {HttpAuthService, LoggerService} from "@backstage/backend-plugin-api";
+import {LoggerService} from "@backstage/backend-plugin-api";
 import {Config} from "@backstage/config";
 import express from "express";
 import Router from "express-promise-router";
@@ -6,6 +6,7 @@ import fetch from "node-fetch";
 import {LibreChatAuthConfig} from "./auth/config";
 import {OidcTokenStore} from "./auth/tokenStore";
 import {OidcClient, validateAccessTokenClaims} from "./auth/oidcClient";
+import {OidcUserResolver} from "./auth/user";
 
 /** @internal */
 export interface RouterOptions {
@@ -16,7 +17,7 @@ export interface RouterOptions {
   oidc?: {
     tokenStore: OidcTokenStore;
     oidcClient: OidcClient;
-    httpAuth: HttpAuthService;
+    resolveOidcUser: OidcUserResolver;
   };
 }
 
@@ -90,8 +91,8 @@ export function createRouter(options: RouterOptions): express.Router {
       res.status(500).json({error: "OIDC mode is not initialised"});
       return undefined;
     }
-    const credentials = await oidc.httpAuth.credentials(req, {allow: ["user"]});
-    const userEntityRef = credentials.principal.userEntityRef as string;
+    const userEntityRef = await oidc.resolveOidcUser(req, res);
+    if (!userEntityRef) return undefined;
     const session = await getFreshOidcSession(userEntityRef);
     if (!session) {
       res.status(401).json({

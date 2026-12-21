@@ -4,6 +4,7 @@ import {createAuthRouter} from "./auth/authRouter";
 import {readAuthConfig} from "./auth/config";
 import {OidcClient} from "./auth/oidcClient";
 import {OidcTokenStore} from "./auth/tokenStore";
+import {createOidcUserResolver, OidcUserResolver} from "./auth/user";
 
 /**
  * The LibreChat backend plugin.
@@ -22,7 +23,6 @@ export const libreChatPlugin = createBackendPlugin({
         logger: coreServices.logger,
         config: coreServices.rootConfig,
         httpRouter: coreServices.httpRouter,
-        auth: coreServices.auth,
         httpAuth: coreServices.httpAuth,
         database: coreServices.database,
         discovery: coreServices.discovery,
@@ -31,7 +31,6 @@ export const libreChatPlugin = createBackendPlugin({
         logger,
         config,
         httpRouter,
-        auth,
         httpAuth,
         database,
         discovery,
@@ -50,34 +49,32 @@ export const libreChatPlugin = createBackendPlugin({
           | {
               tokenStore: OidcTokenStore;
               oidcClient: OidcClient;
-              httpAuth: typeof httpAuth;
+              resolveOidcUser: OidcUserResolver;
             }
           | undefined;
 
         if (authConfig.method === "oidc") {
-          const oidcClient = new OidcClient(authConfig.oidc!, logger);
+          const oidcClient = new OidcClient(authConfig.oidc, logger);
           const tokenStore = await OidcTokenStore.create({database, logger});
-          oidcDeps = {tokenStore, oidcClient, httpAuth};
+          const resolveOidcUser = createOidcUserResolver(
+            httpAuth,
+            authConfig.excludedUserEntityRefs,
+          );
+          oidcDeps = {tokenStore, oidcClient, resolveOidcUser};
 
-          const pluginBaseUrl = await discovery.getBaseUrl("librechat");
+          const pluginBaseUrl = await discovery.getExternalBaseUrl("librechat");
           const appOrigin = new URL(config.getString("app.baseUrl")).origin;
           httpRouter.use(
-            createAuthRouter({
-              logger,
-              oidc: authConfig.oidc!,
-              oidcClient,
-              tokenStore,
-              auth,
-              httpAuth,
-              pluginBaseUrl,
-              appOrigin,
-            }),
+            createAuthRouter({logger, ...oidcDeps, pluginBaseUrl, appOrigin}),
           );
-          // The IdP redirects the popup here as a top-level navigation, which
-          // carries no Backstage credentials. The handler is bound to the
-          // caller by the one-time `state` from /auth/start instead.
+          // The top-level IdP redirect has no Backstage credentials. The
+          // callback requires the one-time state and its matching browser cookie.
           httpRouter.addAuthPolicy({
             path: "/auth/callback",
+            allow: "unauthenticated",
+          });
+          httpRouter.addAuthPolicy({
+            path: "/auth/callback.js",
             allow: "unauthenticated",
           });
         }
