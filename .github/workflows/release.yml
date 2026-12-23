@@ -48,6 +48,15 @@ jobs:
             exit 1
           fi
 
+          # A prerelease (e.g. 0.6.0-rc.0) goes to the "next" dist-tag so it
+          # never becomes "latest"; npm also refuses a prerelease without --tag.
+          case "$VERSION" in
+            *-*) DIST_TAG=next ;;
+            *) DIST_TAG=latest ;;
+          esac
+          echo "npm dist-tag: $DIST_TAG"
+          echo "DIST_TAG=$DIST_TAG" >> "$GITHUB_ENV"
+
       - name: Generate type declarations
         run: yarn tsc
 
@@ -61,10 +70,10 @@ jobs:
         working-directory: plugins/librechat
         run: |
           yarn pack -o package.tgz
-          npm publish package.tgz --access public
+          npm publish package.tgz --access public --tag "$DIST_TAG"
 
       - name: Publish backstage-plugin-librechat-backend
         working-directory: plugins/librechat-backend
         run: |
           yarn pack -o package.tgz
-          npm publish package.tgz --access public
+          npm publish package.tgz --access public --tag "$DIST_TAG"
