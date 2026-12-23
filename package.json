@@ -22,9 +22,9 @@
     "clean": "yarn workspaces foreach -A run clean"
   },
   "devDependencies": {
-    "@backstage/cli": "^0.36.8",
-    "@backstage/cli-defaults": "^0.1.8",
-    "@playwright/test": "^1.66.0"
+    "@backstage/cli": "^0.37.0",
+    "@backstage/cli-defaults": "^0.1.9",
+    "@playwright/test": "^1.66.1"
   },
   "resolutions": {
     "ws": "8.23.1",
