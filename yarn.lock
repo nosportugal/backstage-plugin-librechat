@@ -5889,7 +5889,7 @@ __metadata:
     "@remixicon/react": "npm:^4.9.0"
     "@types/react": "npm:^18.3.31"
     "@types/react-dom": "npm:^18.3.7"
-    i18next: "npm:^27.2.13"
+    i18next: "npm:^27.2.16"
     jest: "npm:^29.0.0 || ^30.5.2"
     jsdom: "npm:^31.2.0"
     lodash: "npm:^4.17.21"
@@ -15876,15 +15876,15 @@ __metadata:
   languageName: node
   linkType: hard
 
-"i18next@npm:^27.2.13":
-  version: 27.2.13
-  resolution: "i18next@npm:27.2.13"
+"i18next@npm:^27.2.16":
+  version: 27.2.16
+  resolution: "i18next@npm:27.2.16"
   peerDependencies:
     typescript: ^5 || ^6 || ^7
   peerDependenciesMeta:
     typescript:
       optional: true
-  checksum: 1d14fb96787d5dc37bfd5e0f8a588689572e88e345a396cdf53b715e43fe3a0057addfbdc726dab682df2a690198b803491eaa27a54f125c640254736f420bec
+  checksum: 7028b5cef87ddd8e6c28287706f375a2119d146c3e7a9ab645b0716b89dec29ca82febefdd74e1c163e79b0eec6f99a7e2a3f20b458e4ad3805446080d223c47
   languageName: node
   linkType: hard
 
